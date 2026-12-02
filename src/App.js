@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+
+import { useState } from "react";
+import TaskList from "./TaskList/TaskList";
 
 function App() {
+
+  const [taches, setTaches] = useState([
+    {
+      id: 1,
+      titre: "React",
+      description: "Apprendre React",
+      terminee: false
+    },
+    {
+      id: 2,
+      titre: "MongoDB",
+      description: "Faire les exercices",
+      terminee: true
+    }
+  ]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <TaskList
+        taches={taches}
+        setTaches={setTaches}
+      />
     </div>
   );
 }
